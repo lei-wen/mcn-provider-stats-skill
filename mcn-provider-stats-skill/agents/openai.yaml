@@ -1,0 +1,4 @@
+interface:
+  display_name: "红火服务商数据统计"
+  short_description: "查询大牛和大神推单的作者及用户日月统计"
+  default_prompt: "使用 $mcn-provider-stats-skill 查询服务商数据统计，先让我选择缺失的查询口径。"
