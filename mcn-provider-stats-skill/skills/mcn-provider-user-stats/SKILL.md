@@ -8,10 +8,10 @@ description: 查询红火服务商用户数据，支持大牛 UGC 和大神 PGC 
 ## 接口
 
 - 方法 `POST`
-- URL `http://api.17honghuoyun.com/api/feishu/getrcmduserstat`
+- URL `https://api.17honghuoyun.com/api/feishu/getrcmduserstat`
 - 请求格式 `application/json`
 
-从本地环境变量 `MCN_API_APP_ID` 和 `MCN_API_APP_SECRET` 读取两个鉴权头，JSON 顶层的 `access_token` 从 `MCN_API_ACCESS_TOKEN` 读取。飞书文档使用 HTTP，仅在允许凭据明文传输的受信网络内调用。查询口径见[主技能](../../SKILL.md)。
+从本地环境变量 `MCN_API_APP_ID` 和 `MCN_API_APP_SECRET` 读取两个鉴权头，JSON 顶层的 `access_token` 从 `MCN_API_ACCESS_TOKEN` 读取。请求使用已验证的 HTTPS 地址。查询口径见[主技能](../../SKILL.md)。
 
 ## 请求参数
 
@@ -43,7 +43,7 @@ stat_day=2026-12-06
 jq -n --arg stat_type "$stat_type" --arg date_type "$date_type" --arg stat_day "$stat_day" \
   '{access_token: env.MCN_API_ACCESS_TOKEN, data: {$stat_type, $date_type, $stat_day}}' |
 curl --fail-with-body --silent --show-error --request POST \
-  'http://api.17honghuoyun.com/api/feishu/getrcmduserstat' \
+  'https://api.17honghuoyun.com/api/feishu/getrcmduserstat' \
   --header "app-id: $MCN_API_APP_ID" \
   --header "app-secret: $MCN_API_APP_SECRET" \
   --header 'Content-Type: application/json' \
